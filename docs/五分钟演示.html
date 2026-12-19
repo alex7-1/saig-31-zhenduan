@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; object-src 'none';base-uri 'none'"><title>见微诊断 · 五分钟演示</title><style>:root{--accent:#224fcc;--tint:#eaf0ff;--ink:#142c54;--paper:#f3f6fb}
+ *{box-sizing:border-box}html{font:16px/1.72 "Microsoft YaHei","PingFang SC",sans-serif}body,p,h1,h2,figure,blockquote{margin:0}body{background:var(--paper);color:var(--ink)}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.42;cursor:default}:focus-visible{outline:3px solid #bf5627;outline-offset:3px}
+ header{background:white;border-bottom:1px solid #243b3d19}.wrap{width:min(95%,1510px);margin:auto}header .wrap,.row,.brand,nav,.controls{display:flex;align-items:center}header .wrap{gap:16px;height:76px}.brand{gap:10px;font-size:23px;font-weight:700;letter-spacing:-.7px}.brand svg{width:37px;height:37px}.push{margin-left:auto}.tag{border-left:1px solid #233d4228;padding-left:17px;font-size:.96rem;font-weight:600;letter-spacing:.02em}.link{font-weight:600;color:var(--accent);font-size:.94rem}.link:hover{text-decoration:underline}
+ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 23px}nav button{display:flex;align-items:center;gap:14px;text-align:left;background:white;border-radius:12px;padding:13px 15px;border:1px solid #384e5221;position:relative;overflow:hidden;font-weight:bold;font-size:1.04rem}nav button b{font:700 .95rem/1.1 Arial;font-variant-numeric:tabular-nums;color:var(--accent);background:var(--tint);padding:.49rem .54rem;border-radius:9px}nav button small{margin-left:auto;color:#526466;font:500 .88rem/1 Arial}nav button[aria-current]{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent)}nav button[aria-current] b{color:#fff;background:var(--accent)}nav button:hover,.plain:hover,.zoom:hover{background:var(--tint)}
+ main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(355px,1fr);gap:22px;align-items:start}
+ .picture{position:relative;border:1px solid #384e5220;border-radius:19px;overflow:hidden;background:white;min-width:0}.zoom{display:block;width:100%;padding:14px;cursor:zoom-in;background:#eef0ee77}.zoom img{width:100%;height:clamp(355px,calc(100vh - 322px),810px);display:block;object-fit:contain;filter:drop-shadow(0 3px 4px #14312011)}
+ figcaption{display:flex;align-items:center;padding:11px 18px;font-size:.85rem;color:#4d6265;gap:10px;border-top:1px solid #243b3d13}
+ aside{background:white;border:1px solid #384e5220;border-radius:19px;padding:clamp(1.25rem,2.1vw,2.2rem);min-width:0}
+ .eyebrow{display:flex;gap:10px;align-items:center;color:var(--accent);font-weight:bold;font-size:15px}.eyebrow::before{content:'';background:var(--accent);height:3px;width:22px}
+ h1{font-size:clamp(1.5rem,2.02vw,2.15rem);line-height:1.35;margin:13px 0 16px;letter-spacing:-.04em}#how{font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.8;color:#35494d}
+ .say{background:var(--tint);border-radius:13px;margin:23px 0 1px;padding:15px 19px 18px}.say b,details summary{font-size:.95rem;color:var(--accent);cursor:pointer} .say b{cursor:default}
+ blockquote{margin-top:5px;font-size:1.02rem;line-height:1.8}
+ details{margin-top:15px}details p{font-size:.93rem;margin-top:8px;user-select:all;line-height:1.7}
+ .controls{gap:10px;padding:20px 0 16px;flex-wrap:wrap}.button{background:white;border-radius:11px;border:1px solid #263c4033;padding:10px 20px;font-weight:bold;min-height:47px;font-size:1rem}
+ .primary{background:var(--accent);color:white;min-width:113px}.primary:hover{filter:brightness(.93)}.time{font:700 29px/1.2 Arial;letter-spacing:.6px;min-width:81px;font-variant-numeric:tabular-nums} .progress{height:7px;flex:1;background:#1f313616;border-radius:12px;min-width:72px;margin:0 12px}.progress div{border-radius:12px;height:100%;background:var(--accent);width:0}
+ .hint{font-size:.89rem;color:#506364;line-height:1.6;padding:0 0 24px}dialog{border:none;background:#fff;margin:auto;padding:0;max-height:97vh;max-width:97vw;border-radius:12px;color:var(--ink)}dialog::backdrop{background:#10252bba}dialog img{max-width:95vw;display:block;margin:auto}dialog button{position:sticky;top:.5rem;left:100%;margin-right:12px;border:1px solid #233d4231;background:white;border-radius:12px;padding:9px 18px;font-weight:bold;box-shadow:0 2px 6px #0001}
+ [hidden]{display:none!important}
+ @media(max-width:1100px){nav button small{display:none}nav button{padding:10px;gap:9px}main{gap:16px;grid-template-columns:1.45fr 1fr}.wrap{width:95%}.zoom img{height:clamp(310px,47vw,520px)}aside{padding:1.2rem}.say{margin-top:14px}}
+ @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.wrap{width:93%}header .wrap{gap:11px;height:66px}.brand{font-size:1.23rem;gap:7px}.brand svg{width:31px;height:31px}.tag{font-size:.85rem;padding-left:11px}.link{font-size:.87rem}
+ nav{gap:6px;margin:1.1rem 0}nav button{flex-direction:column;justify-content:center;line-height:1.4;padding:.6rem .2rem;gap:.45rem;font-size:.9rem}nav button b{font-size:.8rem;padding:.28rem .4rem}.zoom img{height:min(64vw,460px)}.zoom{padding:7px}
+ aside,.picture{border-radius:14px}.controls{gap:7px}.button{font-size:.94rem;padding:9px 14px;min-height:44px}.time{font-size:24px;min-width:61px}.progress{margin:0 4px}.primary{min-width:95px}}
+ @media(max-width:550px){nav button{font-size:clamp(11px,3.05vw,14px);border-radius:9px}nav{gap:4px}header .wrap{gap:7px}.tag{font-size:.79rem;padding-left:7px}.brand{font-size:1.05rem}.link{font-size:.83rem}figcaption{padding:9px 12px;font-size:.76rem}main{gap:12px}aside{padding:1rem}h1{font-size:1.43rem;margin:10px 0}#how,blockquote{font-size:1rem}.time{margin-left:auto} .progress{flex-basis:100%;order:1;margin:7px 0}.controls{padding-top:14px}.button{flex:auto;padding-inline:8px}#prev,#next{order:2;width:47%}.hint{font-size:.78rem}dialog img{max-width:none;min-width:90vw}}
+ @media(min-width:821px){.zoom img{height:clamp(300px,calc(100vh - 388px),810px)}.controls{padding:15px 0 9px}.hint{padding-bottom:10px}}
+ @media(min-width:821px) and (max-height:840px){header .wrap{height:60px}nav{margin:15px 0}nav button{padding-block:9px}.zoom img{height:clamp(280px,calc(100vh - 320px),600px)}aside{padding:18px 22px}#how,blockquote{font-size:1rem;line-height:1.72}h1{font-size:1.58rem;margin:10px 0 13px}.say{margin-top:16px;padding:12px 15px 14px}figcaption{padding:7px 14px}.zoom{padding:10px}}
+ </style></head>
+ <body><header><div class="wrap"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 39"><path d="M1 33 11 6h9L10 33zm14 0L25 6h9L24 33z" fill="#2250d6"/><circle cx="35" cy="27.5" r="5.6" fill="#109480"/></svg>
+见微诊断</div><span class="tag">五分钟演示</span><a class="push link" href="一页说明.pdf" target="_blank" rel="noopener">一页说明 ↗</a></div></header>
+ <div class="wrap"><nav aria-label="演示环节"><button><b>01</b>开始访谈<small>00:00</small></button><button><b>02</b>行业追问<small>01:00</small></button><button><b>03</b>补充细节<small>02:00</small></button><button><b>04</b>诊断结果<small>03:00</small></button><button><b>05</b>核算报价<small>04:00</small></button></nav>
+ <main><figure class="picture"><button class="zoom" id="zoom"><img alt="" id="scene"></button><figcaption><span id="caption"></span><span class="push">点图放大 ↗</span></figcaption></figure>
+ <aside><div aria-live="polite"><div class="eyebrow" id="step"></div><h1 id="title"></h1></div><p id="how"></p><div class="say"><b>讲给大家听</b><blockquote id="say"></blockquote></div>
+ 
+ <details><summary>样例报告</summary><p><a class="link" target="_blank" rel="noopener" href="样例报告/青砾精工.pdf">青砾精工 ↗</a>　<a class="link" target="_blank" rel="noopener" href="样例报告/麦浪烘焙.pdf">麦浪烘焙 ↗</a>　<a class="link" target="_blank" rel="noopener" href="样例报告/港湾维保.pdf">港湾维保 ↗</a></p></details></aside>
+ </main>
+ <div class="controls"><button id="toggle" class="button primary">开始计时</button><button id="reset" class="button plain">重置</button><time id="clock" class="time" role="timer" aria-label="剩余时间">05:00</time><div class="progress"><div id="bar"></div></div><button id="prev" class="button plain">上一步</button><button id="next" class="button plain">下一步</button></div><p id="hint" class="hint"></p></div>
+ <dialog id="overlay" aria-label="截图原图"><button id="close" autofocus>关闭</button><img id="big" alt=""></dialog>
+ <noscript>请允许浏览器运行页面脚本，或直接打开一页说明和关键截图。</noscript>
+ <script type="application/json" id="cue-data">[["从一件错事开始","说说做什么生意、今天哪里不顺。也可以点虚构案例下的「改资料」，再替换成自己的虚构情况。","今天看一家租展具的公司。展会临时改数量，仓库却还照旧清单装车。","关键截图/01-开始访谈.png","开始访谈"],["从回答里找线索","老板只说给展会出租桌椅和展架。看助手根据这句话追问，判断它问到的是不是自己最头疼的事。","如果追问的方向不对，直接说真正的问题。这里不收集真实姓名、原件或客户联系方式。","关键截图/02-行业追问.png","行业追问"],["把例外讲具体","说清难点在装车前改量。原单六把椅子，后改四把，要拦住仍装六把的单子。点「直接出方案」。","仅凭行业不知道怎样验收。把一笔具体的错单交给助手，看看它如何处理。","关键截图/03-补充细节.png","补充细节"],["先看结论，再看执行","看第一步怎么做。逐项检查输入、责任岗位、交付物和例外处理。发现理解错了就点「补充纠错」。最后点「下载报告」。","生成的是试点建议。凡是源单冲突或缺字段，都要交回负责岗位核对。","关键截图/04-诊断结果.png","诊断结果"],["换家企业，复算投入","点「查看案例」，打开麦浪烘焙的初诊报告，点「工期报价」。首项预计 8 至 10 天。把预算从 16,000 元调至 10,000 元，点「更新报告」。","首项按每天 1,500 元估算，上限 15,000 元。预算不足时先核样单，不启动付费试点。","关键截图/05-核算报价.png","核算报价"]]</script><script>(function interactive(){
+ const el=id=>document.getElementById(id)
+ const slides=JSON.parse(el('cue-data').textContent)
+ const tabs=Array.from(document.querySelectorAll('nav button'))
+ const pad=x=>String(x).padStart(2,'0')
+ let index=-1,elapsed=0,stamp=0,running=false
+ function picture(n){
+  if(index===n)return
+  index=n
+  const p=slides[n]
+  el('step').textContent='第 '+(n+1)+' 分钟　·　0'+n+':00 – 0'+(n+1)+':00'
+  el('title').textContent=p[0]
+  el('how').textContent=p[1]
+  el('say').textContent=p[2]
+  el('scene').src=p[3]
+  el('scene').alt=el('big').alt=p[4]+'页面截图。'+p[0]+'。'+p[1]
+  el('caption').textContent='实测截图　·　'+p[4]
+  el('zoom').setAttribute('aria-label','放大'+p[4]+'截图')
+  for(const [k,t] of tabs.entries()){
+   if(k===n)t.setAttribute('aria-current','step')
+   else t.removeAttribute('aria-current')
+  }
+  el('prev').disabled=n===0;el('next').disabled=n===4
+  if(el('example')){el('example').hidden=n!==1;el('example').open=false}
+ }
+ function update(){
+  if(running)elapsed=Math.min(300000,performance.now()-stamp)
+  if(elapsed>=300000){elapsed=300000;running=false}
+  picture(Math.min(4,Math.floor(elapsed/60000)))
+  const t=Math.ceil((300000-elapsed)/1000)
+  el('clock').textContent=pad(Math.floor(t/60))+':'+pad(t%60)
+  el('toggle').textContent=running?'暂停计时':elapsed===300000?'再演一次':elapsed?'继续计时':'开始计时'
+  el('bar').style.width=elapsed/3000+'%'
+  el('hint').textContent=elapsed===300000?'五分钟已到。可回看任一环节，或重新演练。':'每分钟自动换页。左右方向键翻页，空格键启停。手动翻页会把计时调到该段开头。'
+ }
+ function jump(n){
+  if(n<0||n>4)return
+  elapsed=n*60000;stamp=performance.now()-elapsed;update()
+ }
+ function toggle(){
+  update()
+  if(elapsed===300000)elapsed=0
+  running=!running;stamp=performance.now()-elapsed;update()
+ }
+ function reset(){running=false;jump(0)}
+ tabs.forEach((v,n)=>v.onclick=()=>jump(n))
+ el('prev').onclick=()=>jump(index-1);el('next').onclick=()=>jump(index+1)
+ el('toggle').onclick=toggle;el('reset').onclick=reset
+ el('zoom').onclick=()=>{
+  if(running)toggle()
+  el('big').src=el('scene').src
+  el('overlay').showModal();el('overlay').scrollTop=0;el('overlay').scrollLeft=0
+ }
+ el('close').onclick=()=>el('overlay').close()
+ el('overlay').addEventListener('click',ev=>{if(ev.target===el('overlay'))el('overlay').close()})
+ document.addEventListener('keydown',ev=>{
+  if(ev.ctrlKey||ev.altKey||ev.metaKey||el('overlay').open)return
+  if(ev.key==='ArrowRight'){ev.preventDefault();jump(index+1)}
+  if(ev.key==='ArrowLeft'){ev.preventDefault();jump(index-1)}
+  if(ev.code==='Space'&&!ev.repeat&&!ev.target.closest('summary,button,a')){ev.preventDefault();toggle()}
+ })
+ update()
+ setInterval(()=>{if(running)update()},200)
+})()</script></body></html>

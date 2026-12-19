@@ -1,0 +1,14 @@
+{
+  "name": "saig-31-zhenduan",
+  "private": true,
+  "description": "见微诊断：企业 AI 转型初诊",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node app/server.mjs --open"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0"
+  }
+}

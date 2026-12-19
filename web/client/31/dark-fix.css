@@ -1,0 +1,11 @@
+/* 31 深色手调：页头标志的线条写在网页里，样式表换不到。 */
+html[data-theme="dark"] .brand svg rect[stroke]{stroke:#d9d9d6}
+html[data-theme="dark"] .brand svg rect[fill]{fill:#6f9cf7}
+/* 手机宽度：页头按钮原本两列，明暗按钮放在最前面占一小列，不另起一行（两种模式都用）。 */
+@media(max-width:550px){
+ #head .nav-actions:has(#theme-toggle){grid-template-columns:auto 1fr 1.15fr;gap:8px}
+ :root #theme-toggle#theme-toggle{padding-inline:.6rem;min-height:44px}
+}
+@media(max-width:360px){
+ :root[data-theme] #theme-toggle#theme-toggle .theme-to-dark,:root[data-theme] #theme-toggle#theme-toggle .theme-to-light{display:none}
+}
